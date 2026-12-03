@@ -482,6 +482,10 @@
   .pm-list li { position: relative; padding-left: 18px; font-size: 15.5px; line-height: 1.7; }
   .pm-list li + li { margin-top: 8px; }
   .pm-list li::before { content: ''; position: absolute; left: 0; top: 11px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  /* Exemplo do trabalho (opcional, data-example no template): imagem com legenda logo abaixo dos bullets */
+  .pm-ex { margin: 28px 0 0; }
+  .pm-ex img { display: block; width: 100%; border-radius: 12px; box-shadow: 0 0 0 1px rgba(183,128,255,0.18); }
+  .pm-ex figcaption { margin-top: 10px; font-size: 13.5px; line-height: 1.6; color: var(--dim); }
 
   .pm-vid {
     position: relative; display: block; width: 100%; aspect-ratio: 16/9; border-radius: 12px; overflow: hidden; background: #000;
@@ -1211,6 +1215,62 @@
         <div data-kind="image" data-label="Gameplay" data-src="images/gameplay-2.jpg"></div>
       <div data-kind="image" data-label="New item" data-src="images/new-item-7.jpg"></div><div data-kind="image" data-label="New item" data-src="images/new-item-9.png"></div></div>
     </template>
+  </article>
+  <article class="proj">
+    <div class="proj-img" data-hover="images/hover-fabula-rasa.gif"><img alt="" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;" src="images/fabula-rasa-cover.jpg"><span class="ph">FABULA RASA</span></div>
+    <div>
+      <h3>Fabula Rasa <span class="yr">2026</span></h3>
+      <div class="where">@ ARVORE Immersive Experiences</div>
+      <div class="desc">
+        <span lang="en">Fabula Rasa is a VR experience where the story unfolds through real-time conversations with AI-powered characters. Convince the townsfolk, and the King, to spare your life: every playthrough is different, shaped entirely by what you say.</span>
+        <span lang="pt">Fabula Rasa é uma experiência em VR em que a história acontece em conversas em tempo real com personagens movidos a IA. Convença o povo da cidade, e o Rei, a poupar sua vida: cada partida é diferente, moldada pelo que você diz.</span>
+      </div>
+      <div class="meta">Meta Quest · Narrative Adventure</div>
+    </div>
+    <template class="proj-detail">
+      <div data-role="">
+        <span lang="en">Level Designer / Game Designer</span>
+        <span lang="pt">Level Designer / Game Designer</span>
+      </div>
+      <div data-facts="">
+        <span lang="en">Meta Quest · Released 2026</span>
+        <span lang="pt">Meta Quest · Lançado em 2026</span>
+      </div>
+      <div data-tags="">
+        <span lang="en">Level Design, Prototyping, Game Design</span>
+        <span lang="pt">Level Design, Prototipagem, Game Design</span>
+      </div>
+      <div data-desc="">
+        <span lang="en">Fabula Rasa is a VR experience where the story unfolds through real-time conversations with AI-powered characters. Convince the townsfolk, and the King, to spare your life: every playthrough is different, shaped entirely by what you say. Winner of the XR Experience Audience Award at SXSW 2026 and Best of Tech at Filmgate Interactive 2026.</span>
+        <span lang="pt">Fabula Rasa é uma experiência em VR em que a história acontece em conversas em tempo real com personagens movidos a IA. Convença o povo da cidade, e o Rei, a poupar sua vida: cada partida é diferente, moldada pelo que você diz. Vencedor do XR Experience Audience Award no SXSW 2026 e do Best of Tech no Filmgate Interactive 2026.</span>
+      </div>
+      <ul data-bullets="">
+        <li>
+          <span lang="en">Prototyped and tested the town layout, built around what the player sees and planning ahead for the environment</span>
+          <span lang="pt">Prototipei e testei a cidade, pensando na visão que o jogador tem dela e já considerando o environment</span>
+        </li>
+        <li>
+          <span lang="en">Delivered a town prototype that largely made it into the final game, with only the art updates on top</span>
+          <span lang="pt">Entreguei um protótipo da cidade que se manteve em boa parte no jogo final, só com as devidas atualizações de arte</span>
+        </li>
+        <li>
+          <span lang="en">Supported the narrative team by designing props and situations that drive the dialogue and connect each player action</span>
+          <span lang="pt">Apoiei o time de narrativa pensando em props e situações que desenrolam as falas e ligam cada ação</span>
+        </li>
+      </ul>
+      <div data-platforms="">VR</div>
+      <div data-link="https://www.meta.com/experiences/fabula-rasa/28137167865974409/" data-link-en="Get it on the Meta Quest Store" data-link-pt="Ver na Meta Quest Store"></div>
+      <div data-example="" data-src="images/fabula-rasa-prototipo-final.jpg">
+        <span lang="en">The town prototype (left) and the same view in the final game (right)</span>
+        <span lang="pt">O protótipo da cidade (à esquerda) e a mesma vista no jogo final (à direita)</span>
+      </div>
+      <div data-media="">
+        <div data-kind="video" data-label="Trailer" data-src="https://www.youtube.com/watch?v=S3xmWaYGzCw"></div>
+        <div data-kind="image" data-label="Key art" data-src="images/fabula-rasa-cover.jpg"></div>
+        <div data-kind="image" data-label="Gameplay" data-src="images/fabula-rasa-jaula.jpg"></div>
+        <div data-kind="image" data-label="Gameplay" data-src="images/fabula-rasa-final-2.jpg"></div>
+      </div>
+    </template>
   </article></div>
 
 
@@ -1549,6 +1609,8 @@
 
       <ul class="pm-list" id="pmBullets"></ul>
 
+      <figure class="pm-ex" id="pmEx" hidden=""><img alt="" loading="lazy"><figcaption></figcaption></figure>
+
       <div class="pm-sec" id="pmGalSec">
         <h3 class="pm-sec-t"><span lang="en">Gallery</span><span lang="pt">Galeria</span></h3>
         <div class="pm-gal" id="pmGal"></div>
@@ -1634,6 +1696,7 @@
       'coffee-fest':                   { years: [2025, 2026], row: 2 },
       'holyhex-become-a-legend':       { years: [2024, null], row: 4 },
       'universal-monsters-arena':      { years: [2024, 2025], row: 5 },
+      'fabula-rasa':                   { years: [2026, 2026], row: 5 },
       'the-office-world':              { years: [2025, 2025], row: 1 },
       'yuki-mrcade':                   { years: [2023, 2023], row: 1 },
       'pixel-ripped-1995-on-the-road': { years: [2022, 2022], row: 1 },
@@ -1952,6 +2015,16 @@
 
     pmEl('pmDesc').innerHTML = detail.querySelector('[data-desc]').innerHTML;
     pmEl('pmBullets').innerHTML = detail.querySelector('[data-bullets]').innerHTML;
+
+    // Exemplo do trabalho (opcional): <div data-example data-src="images/..."> com a legenda EN/PT dentro
+    const exEl = detail.querySelector('[data-example]');
+    const exBox = pmEl('pmEx');
+    const exSrc = exEl ? (exEl.getAttribute('data-src') || '').trim() : '';
+    exBox.hidden = !exSrc;
+    if (exSrc) {
+      exBox.querySelector('img').src = exSrc;
+      exBox.querySelector('figcaption').innerHTML = exEl.innerHTML;
+    }
 
     // Mídia: o 1º vídeo vai ao lado do texto, com a 1ª imagem do projeto de fundo (pra não repetir a capa);
     // o resto vira uma grade de 2 colunas, e com nº ímpar o último ocupa a linha toda.
