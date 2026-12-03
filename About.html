@@ -97,13 +97,16 @@
   }
   .top .top-nav a:hover { color: var(--accent); }
   .top .top-nav a.active { color: var(--ink); }
-  .top .lang {
-    background: transparent; border: 1px solid var(--rule); cursor: pointer;
-    color: var(--dim); font-family: inherit; font-size: 11.5px;
-    padding: 5px 11px; border-radius: 999px; letter-spacing: 0.06em;
-    text-transform: uppercase;
+  /* Seletor de idioma: bandeiras BR / EUA em SVG (emoji de bandeira não aparece no Windows).
+     A ativa fica acesa pelo data-lang do <html>, então vale também no preview do Editor. */
+  .top .lang { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--rule); border-radius: 999px; }
+  .top .lang button {
+    border: 0; background: transparent; padding: 4px 7px; border-radius: 999px; cursor: pointer; line-height: 0;
+    opacity: 0.38; filter: grayscale(0.7); transition: opacity 150ms, filter 150ms, background 150ms;
   }
-  .top .lang:hover { color: var(--accent); border-color: rgba(183,128,255,0.4); }
+  .top .lang button:hover, .top .lang button:focus-visible { opacity: 0.8; filter: none; }
+  html[data-lang="pt"] .top .lang [data-set="pt"], html:not([data-lang="pt"]) .top .lang [data-set="en"] { opacity: 1; filter: none; background: rgba(183,128,255,0.18); }
+  .top .lang svg { display: block; width: 22px; height: 15px; border-radius: 2px; }
 
   /* ───── Hero — portrait + intro side-by-side, same wrap as main page ───── */
   .hero {
@@ -474,10 +477,10 @@
         <span lang="pt">Contato</span>
       </a>
     </nav>
-    <button class="lang" id="langBtn" aria-label="Switch language">
-      <span lang="en">Switch to PT</span>
-      <span lang="pt">Mudar para EN</span>
-    </button>
+    <div class="lang" id="langBtn" role="group" aria-label="Language / Idioma">
+      <button type="button" data-set="pt" aria-label="Português" title="Português"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#009c3b"/><path d="M15 2.2 27.6 10 15 17.8 2.4 10z" fill="#ffdf00"/><circle cx="15" cy="10" r="4.6" fill="#002776"/><path d="M10.6 9.1c3-.7 6.3-.3 8.9 1.2" stroke="#fff" stroke-width=".9" fill="none"/></svg></button>
+      <button type="button" data-set="en" aria-label="English" title="English"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><rect y="0" width="30" height="1.538" fill="#b22234"/><rect y="3.077" width="30" height="1.538" fill="#b22234"/><rect y="6.154" width="30" height="1.538" fill="#b22234"/><rect y="9.231" width="30" height="1.538" fill="#b22234"/><rect y="12.308" width="30" height="1.538" fill="#b22234"/><rect y="15.385" width="30" height="1.538" fill="#b22234"/><rect y="18.462" width="30" height="1.538" fill="#b22234"/><rect width="13" height="10.769" fill="#3c3b6e"/><g fill="#fff"><circle cx="1.6" cy="1.4" r=".55"/><circle cx="4.05" cy="1.4" r=".55"/><circle cx="6.5" cy="1.4" r=".55"/><circle cx="8.95" cy="1.4" r=".55"/><circle cx="11.4" cy="1.4" r=".55"/><circle cx="1.6" cy="3.9" r=".55"/><circle cx="4.05" cy="3.9" r=".55"/><circle cx="6.5" cy="3.9" r=".55"/><circle cx="8.95" cy="3.9" r=".55"/><circle cx="11.4" cy="3.9" r=".55"/><circle cx="1.6" cy="6.4" r=".55"/><circle cx="4.05" cy="6.4" r=".55"/><circle cx="6.5" cy="6.4" r=".55"/><circle cx="8.95" cy="6.4" r=".55"/><circle cx="11.4" cy="6.4" r=".55"/><circle cx="1.6" cy="8.9" r=".55"/><circle cx="4.05" cy="8.9" r=".55"/><circle cx="6.5" cy="8.9" r=".55"/><circle cx="8.95" cy="8.9" r=".55"/><circle cx="11.4" cy="8.9" r=".55"/></g></svg></button>
+    </div>
   </header>
 
   <!-- ───── HERO ───── -->
@@ -717,14 +720,23 @@
     document.title = document.documentElement.getAttribute('data-lang') === 'pt' ? 'Sobre · Leonardo Dantas' : 'About · Leonardo Dantas';
   };
   syncTitle();
-  document.getElementById('langBtn').addEventListener('click', () => {
+  (function () {
     const d = document.documentElement;
-    const next = d.getAttribute('data-lang') === 'pt' ? 'en' : 'pt';
-    d.setAttribute('data-lang', next);
-    d.lang = next === 'pt' ? 'pt-BR' : 'en';
-    try { localStorage.setItem('lang', next); } catch (e) {}
-    syncTitle();
-  });
+    const seg = document.getElementById('langBtn');
+    const cur = () => d.getAttribute('data-lang') === 'pt' ? 'pt' : 'en';
+    const sync = () => seg.querySelectorAll('[data-set]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.set === cur())));
+    seg.addEventListener('click', e => {
+      const b = e.target.closest('[data-set]');
+      if (!b) return;
+      const next = b.dataset.set;
+      d.setAttribute('data-lang', next);
+      d.lang = next === 'pt' ? 'pt-BR' : 'en';
+      try { localStorage.setItem('lang', next); } catch (e) {}
+      sync();
+      syncTitle();
+    });
+    sync();
+  })();
 
   // ─── Monte de fotos estilo deckbuilder ───
   // A carta da frente reage ao mouse; clique (ou Enter) manda ela pro fundo do monte girando,
