@@ -108,6 +108,31 @@
   html[data-lang="pt"] .top .lang [data-set="pt"], html:not([data-lang="pt"]) .top .lang [data-set="en"] { opacity: 1; filter: none; background: rgba(183,128,255,0.18); }
   .top .lang svg { display: block; width: 22px; height: 15px; border-radius: 2px; }
 
+  /* ───── Recomendações (LinkedIn) ───── */
+  .rec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+  @media (max-width: 760px) { .rec-grid { grid-template-columns: 1fr; } }
+  .rec-card { margin: 0; background: rgba(255,255,255,0.03); border: 1px solid var(--rule); border-radius: 14px; padding: 22px 22px 18px; display: flex; flex-direction: column; }
+  .rec-card .q { font-size: 34px; line-height: .6; color: var(--accent); font-weight: 700; height: 18px; }
+  .rec-card blockquote { margin: 0; font-size: 15px; line-height: 1.7; color: #cfc7e6; }
+  .rec-card blockquote.clamp { display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
+  .rec-more { align-self: flex-start; margin-top: 8px; background: none; border: 0; color: var(--accent); font: inherit; font-size: 13px; cursor: pointer; padding: 4px 0; }
+  .rec-more:hover { text-decoration: underline; }
+  .rec-by { display: flex; align-items: center; gap: 14px; margin-top: 18px; }
+  .rec-av { display: block; width: 48px; height: 48px; border-radius: 50%; flex: none; object-fit: cover; box-shadow: 0 0 0 1px rgba(183,128,255,0.3); }
+  .rec-name, .rec-role { display: block; }
+  .rec-name { font-weight: 600; font-size: 15px; color: var(--ink); }
+  .rec-role { font-size: 13.5px; color: var(--dim); margin-top: 2px; }
+  .rec-orig { font-size: 12px; color: var(--quiet); margin-top: 10px; }
+  html.rec-open { overflow: hidden; }
+  .rec-pop { margin: auto; width: min(680px, calc(100vw - 32px)); max-height: min(80vh, 720px); padding: 0; border: 1px solid rgba(183,128,255,0.28); border-radius: 16px; background: #16101f; color: var(--ink); overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,0.6); }
+  .rec-pop[open] { display: flex; flex-direction: column; }
+  .rec-pop::backdrop { background: rgba(6,3,12,0.78); }
+  .rec-pop-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 24px; border-bottom: 1px solid var(--rule); }
+  .rec-pop-top .rec-by { margin: 0; }
+  .rec-pop-x { width: 36px; height: 36px; flex: none; border: 0; border-radius: 50%; background: rgba(255,255,255,0.06); color: var(--ink); font: inherit; font-size: 20px; line-height: 1; cursor: pointer; }
+  .rec-pop-x:hover { background: var(--accent-soft); }
+  .rec-pop-body { padding: 22px 24px 28px; overflow-y: auto; overscroll-behavior: contain; font-size: 16px; line-height: 1.7; color: #cfc7e6; }
+
   /* ───── Hero — portrait + intro side-by-side, same wrap as main page ───── */
   .hero {
     padding: 64px 0 48px;
@@ -634,6 +659,34 @@
     </div>
   </div>
 
+  <!-- Recomendações (LinkedIn), depois de Skills -->
+  <h2 class="sec"><span lang="en">Recommendations</span><span lang="pt">Recomendações</span></h2>
+  <div class="rec-grid">
+    <figure class="rec-card">
+      <div class="q" aria-hidden="true">&ldquo;</div>
+      <blockquote class="clamp"><span lang="en">I had the pleasure of working with Leo on several projects at Arvore and had the opportunity to closely witness his growth as a game designer. He is a highly dedicated professional who consistently focuses on delivering the best possible experience for the player, bringing thoughtful reflections not only about game design but also about UX and meaningful areas for improvement.<br><br>Whether working as the sole game designer on a project or collaborating within a larger team, Leo always brings a strong collaborative mindset. He works closely with different disciplines, navigates constraints effectively, and contributes valuable insights that help push the player experience further.<br><br>Leo is also incredibly supportive and patient. I lost count of how many times he helped me with polish work in the engine, aligning weapon feel and UI elements while always aiming for the best possible result.<br><br>Working with someone as collaborative, skilled, and passionate as Leo is always a great experience.</span><span lang="pt">Tive o prazer de trabalhar com o Leo em vários projetos na Arvore e acompanhei de perto o crescimento dele como game designer. Ele é um profissional muito dedicado, sempre focado em entregar a melhor experiência possível para o jogador, e traz reflexões cuidadosas não só sobre game design, mas também sobre UX e sobre o que realmente vale melhorar.<br><br>Seja como o único game designer de um projeto ou colaborando em um time maior, o Leo sempre chega com uma mentalidade muito colaborativa. Ele trabalha junto com as diferentes áreas, lida bem com as limitações e traz insights valiosos que ajudam a levar a experiência do jogador mais longe.<br><br>O Leo também é muito prestativo e paciente. Perdi a conta de quantas vezes ele me ajudou com polimento na engine, ajustando o feel das armas e os elementos de UI, sempre buscando o melhor resultado possível.<br><br>Trabalhar com alguém tão colaborativo, talentoso e apaixonado quanto o Leo é sempre uma ótima experiência.</span></blockquote>
+      <button class="rec-more" type="button" aria-haspopup="dialog"><span lang="en">Read more</span><span lang="pt">Ler mais</span></button>
+      <figcaption class="rec-by">
+        <img class="rec-av" src="images/rec-caio-xavier.jpg" alt="" width="48" height="48" loading="lazy">
+        <span><span class="rec-name">Caio Xavier</span><span class="rec-role"><span lang="en">Designer at Bayard Canada</span><span lang="pt">Designer na Bayard Canada</span></span></span>
+      </figcaption>
+    </figure>
+    <figure class="rec-card">
+      <div class="q" aria-hidden="true">&ldquo;</div>
+      <blockquote class="clamp"><span lang="en">I worked with Leo on the projects Universal Monster Arena, Blumhouse Horrorverse, and Coffee Fest!, and in all of them I had an exceptional experience.<br><br>Leo communicates very clearly, always sharing information with great attention to detail, and he addresses questions very quickly, often using links and images to make things easier to understand.<br><br>He is also very skilled with game engines and can support in various technical tasks, such as setting up achievements and adjusting pivots and anchor points, which helps the development team stay focused on programming.</span><span lang="pt">Trabalhei com o Leo nos projetos Universal Monster Arena, Blumhouse Horrorverse e Coffee Fest!, e em todos eles tive uma experiência excepcional.<br><br>O Leo se comunica com muita clareza, sempre compartilhando informações com bastante atenção aos detalhes, e responde dúvidas muito rápido, muitas vezes usando links e imagens para facilitar o entendimento.<br><br>Ele também domina muito bem as engines e consegue dar suporte em várias tarefas técnicas, como configurar conquistas e ajustar pivots e anchor points, o que ajuda o time de desenvolvimento a manter o foco na programação.</span></blockquote>
+      <button class="rec-more" type="button" aria-haspopup="dialog"><span lang="en">Read more</span><span lang="pt">Ler mais</span></button>
+      <figcaption class="rec-by">
+        <img class="rec-av" src="images/rec-gabriela-matias.jpg" alt="" width="48" height="48" loading="lazy">
+        <span><span class="rec-name">Gabriela Matias</span><span class="rec-role"><span lang="en">Technical UI Designer at Globant</span><span lang="pt">Technical UI Designer na Globant</span></span></span>
+      </figcaption>
+    </figure>
+  </div>
+  <p class="rec-orig"><span lang="en">From LinkedIn.</span><span lang="pt">Traduzidas do inglês · originais no LinkedIn.</span></p>
+  <dialog class="rec-pop" id="recPop" aria-labelledby="recPopWho">
+    <div class="rec-pop-top"><div class="rec-by" id="recPopWho"></div><button class="rec-pop-x" type="button" aria-label="Close / Fechar">&times;</button></div>
+    <div class="rec-pop-body" id="recPopText" tabindex="-1"></div>
+  </dialog>
+
   <!-- ───── Education ───── -->
   <h2 class="sec">
     <span lang="en">Education</span>
@@ -802,11 +855,29 @@
     deck.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); draw(); } });
   })();
 
+  // Recomendações: "Ler mais" abre o texto inteiro num pop-up (Esc, X ou clique fora fecham).
+  (() => {
+    const pop = document.getElementById('recPop'), root = document.documentElement;
+    document.querySelectorAll('.rec-more').forEach(b => b.addEventListener('click', () => {
+      const card = b.closest('.rec-card');
+      document.getElementById('recPopWho').innerHTML = card.querySelector('.rec-by').innerHTML;
+      const text = document.getElementById('recPopText');
+      text.innerHTML = card.querySelector('blockquote').innerHTML;
+      document.body.style.paddingRight = (window.innerWidth - root.clientWidth) + 'px';
+      root.classList.add('rec-open');
+      pop.showModal();
+      text.scrollTop = 0;
+    }));
+    pop.querySelector('.rec-pop-x').addEventListener('click', () => pop.close());
+    pop.addEventListener('click', e => { if (e.target === pop) pop.close(); });
+    pop.addEventListener('close', () => { root.classList.remove('rec-open'); document.body.style.paddingRight = ''; });
+  })();
+
   // ─── Scroll-reveal das seções ───
   // Mesmas regras do index: classes só via JS (sem JS nada some), observer
   // descartado após cada reveal, stagger de 70ms, limpeza do estado no fim.
   if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches && 'IntersectionObserver' in window) {
-    const revealables = document.querySelectorAll('h2.sec, .bio-prose p, .tl-item, .edu-item, .skills-col, .talk');
+    const revealables = document.querySelectorAll('h2.sec, .bio-prose p, .tl-item, .edu-item, .skills-col, .rec-card, .talk');
     revealables.forEach(el => el.classList.add('reveal-init'));
     const io = new IntersectionObserver((entries) => {
       entries.filter(en => en.isIntersecting).forEach((en, k) => {
