@@ -469,17 +469,36 @@
   .pm-plat svg { width: 14px; height: 14px; flex-shrink: 0; }
   .pm-chip { font-size: 11.5px; padding: 2px 9px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.12); color: var(--dim); font-weight: 400; }
 
-  /* Texto + 1º vídeo, bullets, galeria */
+  /* Vitrine, texto e bullets */
   .pm-sec { margin-top: 40px; }
   .pm-sec-t { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; text-transform: uppercase; }
   .pm-sec-t small { display: block; font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; color: var(--accent); margin-bottom: 6px; }
-  /* Descrição à esquerda e o 1º vídeo à direita; os bullets vêm embaixo, na largura toda */
-  .pm-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px; align-items: center; }
-  .pm-intro.no-vid { grid-template-columns: 1fr; }
-  @media (max-width: 760px) {
-    .pm-intro { grid-template-columns: 1fr; gap: 20px; }
-    .pm-feat { order: -1; }
+  /* Vitrine: mídia grande com miniaturas à esquerda, ficha técnica à direita; a descrição e os bullets vêm embaixo */
+  .pm-top { margin-top: 24px; display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 20px; }
+  .pm-top.no-media { grid-template-columns: 1fr; }
+  .pm-top .pm-sum { margin-top: 0; }
+  .pm-feat { min-width: 0; }
+  .pm-feat:empty { display: none; }
+  .pm-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 12px; box-shadow: 0 0 0 1px rgba(183,128,255,0.18); }
+  .pm-track::-webkit-scrollbar { display: none; }
+  .pm-track > .pm-vid, .pm-track > .pm-img { flex: 0 0 100%; width: 100%; aspect-ratio: 16/9; border-radius: 0; box-shadow: none; scroll-snap-align: start; scroll-snap-stop: always; }
+  .pm-track > :focus-visible { outline-offset: -3px; }
+  .pm-bar { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
+  .pm-ar { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(183,128,255,0.35); background: transparent; color: #cfc7e6; font-size: 20px; line-height: 1; cursor: pointer; padding: 0 0 3px; }
+  .pm-ar:hover { background: var(--accent); color: #100a18; }
+  .pm-ths { display: flex; flex: 1; min-width: 0; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 2px; }
+  .pm-ths::-webkit-scrollbar { display: none; }
+  .pm-th { position: relative; flex: 0 1 112px; min-width: 64px; aspect-ratio: 16/9; padding: 0; border: 0; border-radius: 7px; overflow: hidden; background: #1f1530; cursor: pointer; opacity: 0.5; transition: opacity 200ms; }
+  .pm-th:hover, .pm-th:focus-visible { opacity: 0.85; }
+  .pm-th.on { opacity: 1; box-shadow: 0 0 0 2px var(--accent); }
+  .pm-th img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .pm-th.v::after { content: ''; position: absolute; left: 50%; top: 50%; transform: translate(-40%, -50%); border-left: 13px solid #fff; border-top: 8px solid transparent; border-bottom: 8px solid transparent; filter: drop-shadow(0 1px 4px #000); }
+  @media (min-width: 761px) {
+    .pm-top:not(.no-media) .pm-grid { grid-template-columns: 1fr; }
+    .pm-top:not(.no-media) .pm-f { padding: 10px 0; }
+    .pm-top:not(.no-media) .pm-sum-h { flex-direction: column; align-items: flex-start; }
   }
+  @media (max-width: 760px) { .pm-top { grid-template-columns: 1fr; } }
   .pm-prose { font-size: 16px; line-height: 1.75; color: #cfc7e6; }
   .pm-list { margin-top: 32px; list-style: none; padding: 0; }
   .pm-list li { position: relative; padding-left: 18px; font-size: 15.5px; line-height: 1.7; }
@@ -505,10 +524,6 @@
   .pm-vid .vl { position: absolute; left: 12px; bottom: 10px; font-size: 12.5px; font-weight: 600; text-shadow: 0 1px 6px rgba(0,0,0,0.8); }
   .pm-vid iframe, .pm-vid video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #000; }
 
-  .pm-gal { margin-top: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  @media (max-width: 560px) { .pm-gal { grid-template-columns: 1fr; } }
-  .pm-gal > * { aspect-ratio: 16/10; }
-  .pm-gal > .wide { grid-column: 1 / -1; aspect-ratio: 21/9; }
   .pm-img { border: 0; padding: 0; border-radius: 12px; overflow: hidden; cursor: zoom-in; background: #1f1530; }
   .pm-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 400ms; }
   .pm-img:hover img { transform: scale(1.04); }
@@ -1592,32 +1607,27 @@
       <h2 class="pm-title" id="pmTitle"></h2>
       <div class="pm-credit" id="pmCredit"></div>
 
-      <div class="pm-sum">
-        <div class="pm-sum-h">
-          <h3><span lang="en">At a glance</span><span lang="pt">Em resumo</span></h3>
-          <a class="pm-play" id="pmPlay" target="_blank" rel="noopener" hidden=""></a>
+      <div class="pm-top">
+        <div class="pm-feat" id="pmFeat"></div>
+        <div class="pm-sum">
+          <div class="pm-sum-h">
+            <h3><span lang="en">At a glance</span><span lang="pt">Em resumo</span></h3>
+            <a class="pm-play" id="pmPlay" target="_blank" rel="noopener" hidden=""></a>
+          </div>
+          <dl class="pm-grid">
+            <div class="pm-f" id="pmFactsRow"><dt><span lang="en">Details</span><span lang="pt">Ficha técnica</span></dt><dd id="pmFacts"></dd></div>
+            <div class="pm-f" id="pmGenreRow"><dt><span lang="en">Genre</span><span lang="pt">Gênero</span></dt><dd id="pmGenre"></dd></div>
+            <div class="pm-f" id="pmPlatsRow"><dt id="platformsH"><span lang="en" data-singular="Platform" data-plural="Platforms">Platforms</span><span lang="pt" data-singular="Plataforma" data-plural="Plataformas">Plataformas</span></dt><dd><div class="pm-plats" id="pmPlats"></div></dd></div>
+            <div class="pm-f" id="pmTagsRow"><dt><span lang="en">Skills</span><span lang="pt">Competências</span></dt><dd><div class="pm-chips" id="pmTags"></div></dd></div>
+          </dl>
         </div>
-        <dl class="pm-grid">
-          <div class="pm-f" id="pmFactsRow"><dt><span lang="en">Details</span><span lang="pt">Ficha técnica</span></dt><dd id="pmFacts"></dd></div>
-          <div class="pm-f" id="pmGenreRow"><dt><span lang="en">Genre</span><span lang="pt">Gênero</span></dt><dd id="pmGenre"></dd></div>
-          <div class="pm-f" id="pmPlatsRow"><dt id="platformsH"><span lang="en" data-singular="Platform" data-plural="Platforms">Platforms</span><span lang="pt" data-singular="Plataforma" data-plural="Plataformas">Plataformas</span></dt><dd><div class="pm-plats" id="pmPlats"></div></dd></div>
-          <div class="pm-f" id="pmTagsRow"><dt><span lang="en">Skills</span><span lang="pt">Competências</span></dt><dd><div class="pm-chips" id="pmTags"></div></dd></div>
-        </dl>
       </div>
 
-      <div class="pm-sec pm-intro" id="pmIntro">
-        <div class="pm-prose" id="pmDesc"></div>
-        <div class="pm-feat" id="pmFeat"></div>
-      </div>
+      <div class="pm-sec pm-prose" id="pmDesc"></div>
 
       <ul class="pm-list" id="pmBullets"></ul>
 
       <figure class="pm-ex" id="pmEx" hidden=""><img alt="" loading="lazy"><figcaption></figcaption></figure>
-
-      <div class="pm-sec" id="pmGalSec">
-        <h3 class="pm-sec-t"><span lang="en">Gallery</span><span lang="pt">Galeria</span></h3>
-        <div class="pm-gal" id="pmGal"></div>
-      </div>
 
       <nav class="pm-pn" id="pmPn"></nav>
     </div>
@@ -1946,6 +1956,60 @@
     return b;
   }
 
+  // Vitrine: um slide por mídia (arrasta no celular), setas e miniaturas embaixo
+  function showcase(box, slides) {
+    box.innerHTML = '';
+    if (!slides.length) return;
+    const track = document.createElement('div');
+    track.className = 'pm-track';
+    track.append(...slides);
+    box.appendChild(track);
+    if (slides.length < 2) return;
+    const bar = document.createElement('div');
+    bar.className = 'pm-bar';
+    bar.innerHTML = '<button type="button" class="pm-ar" aria-label="Previous / Anterior">‹</button><div class="pm-ths"></div><button type="button" class="pm-ar" aria-label="Next / Próxima">›</button>';
+    const ths = bar.querySelector('.pm-ths');
+    let cur = 0, goal = null;
+    const mark = i => {
+      // Saiu do slide: para o vídeo que estava tocando nele
+      if (i !== cur) slides[cur].querySelectorAll('iframe, video').forEach(n => n.remove());
+      cur = i;
+      slides.forEach((s, k) => { s.tabIndex = k === i ? 0 : -1; });
+      [...ths.children].forEach((t, k) => { t.classList.toggle('on', k === i); t.setAttribute('aria-current', k === i); });
+      const t = ths.children[i];
+      ths.scrollLeft = t.offsetLeft - ths.offsetLeft - (ths.clientWidth - t.offsetWidth) / 2;
+    };
+    const go = i => {
+      goal = (i + slides.length) % slides.length;
+      // Desliza só entre vizinhos; salto longo vai direto
+      const jump = Math.abs(goal - cur) > 1 || matchMedia('(prefers-reduced-motion: reduce)').matches;
+      mark(goal);
+      track.scrollTo({ left: goal * track.clientWidth, behavior: jump ? 'auto' : 'smooth' });
+    };
+    slides.forEach((s, i) => {
+      const t = document.createElement('button');
+      t.type = 'button';
+      t.className = 'pm-th' + (s.classList.contains('pm-vid') ? ' v' : '');
+      t.setAttribute('aria-label', (i + 1) + ' / ' + slides.length);
+      t.innerHTML = '<img alt="">';
+      t.firstChild.src = s.querySelector('img').src;
+      t.addEventListener('click', () => go(i));
+      ths.appendChild(t);
+    });
+    const [pv, nx] = bar.querySelectorAll('.pm-ar');
+    pv.addEventListener('click', () => go(cur - 1));
+    nx.addEventListener('click', () => go(cur + 1));
+    // Enquanto a rolagem vai até o alvo de um clique, os slides do caminho não contam; o dedo do usuário cancela o alvo
+    ['pointerdown', 'touchstart', 'wheel'].forEach(ev => track.addEventListener(ev, () => { goal = null; }, { passive: true }));
+    track.addEventListener('scroll', () => {
+      const i = Math.round(track.scrollLeft / track.clientWidth);
+      if (goal === null) { if (i !== cur && slides[i]) mark(i); }
+      else if (Math.abs(track.scrollLeft - goal * track.clientWidth) < 2) goal = null;
+    });
+    box.appendChild(bar);
+    mark(0);
+  }
+
   function openProj(article) {
     const tpl = article.querySelector('template.proj-detail');
     if (!tpl) return;
@@ -2038,37 +2102,30 @@
       exBox.querySelector('figcaption').innerHTML = exEl.innerHTML;
     }
 
-    // Mídia: o 1º vídeo vai ao lado do texto, com a 1ª imagem do projeto de fundo (pra não repetir a capa);
-    // o resto vira uma grade de 2 colunas, e com nº ímpar o último ocupa a linha toda.
+    // Mídia: vídeos primeiro, depois as imagens, tudo numa vitrine com miniaturas.
+    // O 1º vídeo usa a 1ª imagem do projeto de fundo (pra não repetir a capa), e essa imagem vai pro fim da fila.
     const mediaEl = detail.querySelector('[data-media]');
     const items = mediaEl ? [...mediaEl.querySelectorAll('[data-kind]')]
       .map(el => ({ kind: el.dataset.kind || 'image', label: el.dataset.label || '', src: el.dataset.src || '' }))
       .filter(it => it.src) : [];
     const vids = items.filter(it => it.kind === 'video');
     const imgs = items.filter(it => it.kind !== 'video');
-    const feat = vids.shift();
-    const featBox = pmEl('pmFeat');
-    featBox.innerHTML = '';
-    if (feat) {
-      featBox.appendChild(vidButton(feat.src, feat.label, imgs.length ? imgs.shift().src : coverSrc));
-      pmEl('pmIntro').classList.remove('no-vid');
-    } else pmEl('pmIntro').classList.add('no-vid');
+    const poster = vids.length && imgs.length ? imgs[0].src : coverSrc;
+    if (vids.length && imgs.length) imgs.push(imgs.shift());
     lbList = imgs.map(it => it.src);
-    const gal = pmEl('pmGal');
-    gal.innerHTML = '';
-    vids.forEach(v => gal.appendChild(vidButton(v.src, v.label, coverSrc)));
+    const slides = vids.map((v, i) => vidButton(v.src, v.label, i ? coverSrc : poster));
     imgs.forEach((it, i) => {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'pm-img';
       b.dataset.i = i;
       b.setAttribute('aria-label', it.label || 'Image ' + (i + 1));
-      b.innerHTML = '<img alt="" loading="lazy">';
+      b.innerHTML = '<img alt="">';
       b.querySelector('img').src = it.src;
-      gal.appendChild(b);
+      slides.push(b);
     });
-    if (gal.children.length % 2) gal.lastElementChild.classList.add('wide');
-    pmEl('pmGalSec').hidden = !gal.children.length;
+    showcase(pmEl('pmFeat'), slides);
+    document.querySelector('.pm-top').classList.toggle('no-media', !slides.length);
 
     // Anterior / próximo dentro da mesma lista (profissionais ou pessoais), dando a volta
     const list = [...article.parentElement.querySelectorAll(':scope > .proj')];
